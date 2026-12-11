@@ -1,14 +1,11 @@
-// ZHC Website — app.js (rewritten Dec 2026)
-// Vanilla JS only. jQuery and the unused GSAP animation were removed.
+// ZHC Website — app.js (rewritten Dec 2026, v2)
+// Vanilla JS only. No jQuery, no GSAP, no particles.
 
 (function () {
   "use strict";
 
   // ---------- Libraries ----------
   function initLibraries() {
-    if (window.particlesJS) {
-      particlesJS.load("particles-bg", "./particles.json");
-    }
     if (window.AOS) {
       AOS.init();
     }
@@ -68,16 +65,56 @@
     });
   }
 
+  // ---------- Nav: hide on scroll down, show on scroll up ----------
+  // ---------- + scroll progress hairline ----------
+  function initScrollChrome() {
+    var nav = document.getElementById("nav");
+    var progress = document.getElementById("scroll-progress");
+    var lastY = window.scrollY || 0;
+    var ticking = false;
+
+    function update() {
+      var y = window.scrollY || 0;
+
+      if (progress) {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+      }
+
+      if (nav) {
+        if (y > 140 && y > lastY) nav.classList.add("nav-hidden");
+        else nav.classList.remove("nav-hidden");
+      }
+
+      lastY = y;
+      ticking = false;
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          window.requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
   // ---------- Boot ----------
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       initLibraries();
       initContactForm();
       initBackToTop();
+      initScrollChrome();
     });
   } else {
     initLibraries();
     initContactForm();
     initBackToTop();
+    initScrollChrome();
   }
 })();

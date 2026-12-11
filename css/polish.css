@@ -1,30 +1,96 @@
 /* =========================================================
-   POLISH — Redesign layer for ZHC Website (Dec 2026)
+   POLISH — Redesign layer for ZHC Website (Dec 2026, v2)
    Loaded after lazarus-theme.css. Overrides and additions only;
    the base theme stays untouched.
+
+   Direction: precision engineering document, not glassmorphism
+   template. Blueprint grid, monospace annotations, numbered
+   sections, thin rules, crimson used sparingly and precisely.
 ========================================================= */
 
-/* ---- STICKY NAV ---- */
+/* ---- BLUEPRINT GRID BACKDROP (replaces particles) ---- */
+body {
+    background-color: #08080a;
+    background-image:
+        radial-gradient(circle at top, rgba(220, 20, 60, 0.12), transparent 32%),
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: auto, 56px 56px, 56px 56px;
+}
+
+#particles-bg {
+    display: none;
+}
+
+/* ---- MONO VOICE ---- */
+.section-eyebrow,
+.project-num,
+.hero-kicker,
+.profile-fig figcaption,
+.footer-note {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* ---- SCROLL PROGRESS HAIRLINE ---- */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background: #DC143C;
+    z-index: 1200;
+}
+
+/* ---- STICKY NAV: SLIM, HIDES ON SCROLL DOWN ---- */
 #nav {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(10, 10, 11, 0.82);
+    background: rgba(8, 8, 10, 0.86);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.35s ease;
+}
+
+#nav.nav-hidden {
+    transform: translateY(-110%);
 }
 
 #nav .nav-container {
-    padding-top: 0.7rem;
-    padding-bottom: 0.7rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
 }
 
 #nav .mobile-menu .container {
     padding-top: 0;
 }
 
-/* ---- SECTION HEADING ACCENT ---- */
+#logo img {
+    width: 120px;
+}
+
+.nav-links a {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+/* ---- SECTION EYEBROWS + HEADING ACCENT ---- */
+.section-eyebrow {
+    color: #DC143C;
+    font-size: 0.8rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+}
+
+#skills .section-eyebrow,
+#contact .section-eyebrow {
+    text-align: center;
+}
+
 .section-heading {
     position: relative;
     padding-bottom: 0.9rem;
@@ -45,7 +111,73 @@
     margin-right: auto;
 }
 
-/* ---- PROJECT CARDS: RHYTHM + TAGS ---- */
+/* ---- HERO: EDITORIAL, LEFT-ALIGNED ---- */
+header .hero-wrap {
+    justify-content: flex-start;
+}
+
+header .hero-inner {
+    position: relative;
+    z-index: 1;
+    text-align: left;
+    max-width: 780px;
+    padding-left: 0.5rem;
+}
+
+.hero-kicker {
+    color: #DC143C;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.hero-inner h1 {
+    letter-spacing: 1px;
+    text-shadow: 0 0 40px rgba(220, 20, 60, 0.35);
+}
+
+.hero-inner .profile-pics {
+    justify-content: flex-start;
+}
+
+.profile-fig {
+    margin: 0;
+    text-align: center;
+}
+
+.profile-fig figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8a8a8a;
+}
+
+.profile-pic {
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-cta {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-orbit {
+    position: absolute;
+    right: -4%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 280px;
+    height: 280px;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---- PROJECT CARDS: NUMBERED, DRAFTING FRAME ---- */
 .project-row {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
@@ -62,12 +194,20 @@
 
 .project-left img,
 .project-left video {
+    outline: 1px solid rgba(255, 255, 255, 0.08);
+    outline-offset: 6px;
     transition: transform 0.4s ease;
 }
 
 .project-row:hover .project-left img,
 .project-row:hover .project-left video {
     transform: scale(1.02);
+}
+
+.project-num {
+    color: #DC143C;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
 }
 
 .project-tags {
@@ -96,14 +236,12 @@
     flex-wrap: wrap;
 }
 
-/* ---- HERO POLISH ---- */
-.hero-inner h1 {
-    letter-spacing: 1px;
-    text-shadow: 0 0 40px rgba(220, 20, 60, 0.35);
-}
-
-.profile-pic {
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+/* ---- BUTTONS: UPPERCASE, LETTERSPACED ---- */
+.btn-red,
+.btn-outline {
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.82rem;
 }
 
 /* ---- SKILLS HOVER ---- */
@@ -119,7 +257,8 @@
 .footer-note {
     text-align: center;
     color: #8a8a8a;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
     margin-top: 1.5rem;
     padding-top: 1.25rem;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -151,6 +290,12 @@ textarea:focus-visible {
 }
 
 /* ---- SMALL SCREENS ---- */
+@media screen and (max-width: 900px) {
+    .hero-orbit {
+        display: none;
+    }
+}
+
 @media screen and (max-width: 860px) {
     section {
         padding: 3.5rem 0;
@@ -163,5 +308,17 @@ textarea:focus-visible {
 
     .contact-form-wrapper {
         padding: 1.75rem 1.25rem;
+    }
+
+    #logo img {
+        width: 100px;
+    }
+
+    .mobile-menu-links ul {
+        gap: 1rem;
+    }
+
+    .mobile-menu-links a {
+        font-size: 0.85rem;
     }
 }
