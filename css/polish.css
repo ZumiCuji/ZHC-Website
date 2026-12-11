@@ -1,0 +1,167 @@
+/* =========================================================
+   POLISH — Redesign layer for ZHC Website (Dec 2026)
+   Loaded after lazarus-theme.css. Overrides and additions only;
+   the base theme stays untouched.
+========================================================= */
+
+/* ---- STICKY NAV ---- */
+#nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(10, 10, 11, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#nav .nav-container {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+#nav .mobile-menu .container {
+    padding-top: 0;
+}
+
+/* ---- SECTION HEADING ACCENT ---- */
+.section-heading {
+    position: relative;
+    padding-bottom: 0.9rem;
+}
+
+.section-heading::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    background: #DC143C;
+    border-radius: 2px;
+    margin-top: 0.9rem;
+}
+
+.section-heading[style*="center"]::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ---- PROJECT CARDS: RHYTHM + TAGS ---- */
+.project-row {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.project-row:hover {
+    transform: translateY(-4px);
+}
+
+@media screen and (min-width: 861px) {
+    .project-row-flip {
+        flex-direction: row-reverse;
+    }
+}
+
+.project-left img,
+.project-left video {
+    transition: transform 0.4s ease;
+}
+
+.project-row:hover .project-left img,
+.project-row:hover .project-left video {
+    transform: scale(1.02);
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.25rem 0 0.5rem;
+}
+
+.tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: #ffb3c0;
+    background: rgba(220, 20, 60, 0.14);
+    border: 1px solid rgba(220, 20, 60, 0.35);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    white-space: nowrap;
+}
+
+.project-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* ---- HERO POLISH ---- */
+.hero-inner h1 {
+    letter-spacing: 1px;
+    text-shadow: 0 0 40px rgba(220, 20, 60, 0.35);
+}
+
+.profile-pic {
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ---- SKILLS HOVER ---- */
+.skills-icons li {
+    transition: transform 0.3s ease;
+}
+
+.skills-icons li:hover {
+    transform: translateY(-5px);
+}
+
+/* ---- FOOTER NOTE ---- */
+.footer-note {
+    text-align: center;
+    color: #8a8a8a;
+    font-size: 0.85rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ---- FOCUS VISIBILITY (keyboard users) ---- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #DC143C;
+    outline-offset: 3px;
+}
+
+/* ---- BACK TO TOP: keep above sticky nav ---- */
+#backToTopBtn {
+    z-index: 1100;
+}
+
+/* ---- REDUCED MOTION ---- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---- SMALL SCREENS ---- */
+@media screen and (max-width: 860px) {
+    section {
+        padding: 3.5rem 0;
+    }
+
+    .project-row {
+        padding: 1.5rem;
+        gap: 1.5rem;
+    }
+
+    .contact-form-wrapper {
+        padding: 1.75rem 1.25rem;
+    }
+}

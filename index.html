@@ -4,7 +4,21 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zumi Cuji</title>
+    <title>Zumi Cuji — Mechanical Engineer</title>
+    <meta name="description" content="Zumi Cuji is a Mechanical Engineer and Aerospace Engineering graduate from NC State, building aerospace systems, CubeSats, autonomous aircraft, and mission-control software." />
+    <meta name="theme-color" content="#0a0a0b" />
+    <link rel="icon" type="image/png" href="img/Logo.png" />
+
+    <!-- Social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Zumi Cuji — Mechanical Engineer" />
+    <meta property="og:description" content="Mechanical Engineer · B.S. Aerospace Engineering, NC State · CubeSat project manager, autonomous aircraft, and real-time space telemetry." />
+    <meta property="og:url" content="https://zumicuji.github.io/ZHC-Website/index.html" />
+    <meta property="og:image" content="https://zumicuji.github.io/ZHC-Website/img/mission-control.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zumi Cuji — Mechanical Engineer" />
+    <meta name="twitter:description" content="Mechanical Engineer · B.S. Aerospace Engineering, NC State · CubeSat, autonomous aircraft, and space telemetry projects." />
+    <meta name="twitter:image" content="https://zumicuji.github.io/ZHC-Website/img/mission-control.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,12 +29,14 @@
 
     <!-- Lazarus Theme -->
     <link rel="stylesheet" href="css/lazarus-theme.css">
+    <!-- Redesign polish layer -->
+    <link rel="stylesheet" href="css/polish.css">
 
     <style>
         /* ---- INDEX-SPECIFIC ---- */
         header {
             position: relative;
-            min-height: 85vh;
+            min-height: 80vh;
             display: flex;
             flex-direction: column;
         }
@@ -74,40 +90,45 @@
 <div id="particles-bg"></div>
 
 <!-- =========================================================
-     HEADER / NAV
+     NAV (sticky, outside header so it stays on screen)
 ========================================================= -->
-<header id="header">
-    <nav id="nav" data-aos="fade-in">
-        <div class="container nav-container">
-            <a href="index.html" id="logo"><img src="img/Logo.png" alt="Zumi Cuji Logo"></a>
-            <ul class="hide-for-mobile nav-links flex">
-                <li><a href="#projects" class="link"><i class="fas fa-tools"></i> Projects</a></li>
-                <li><a href="#work" class="link"><i class="fas fa-coffee"></i> Experience</a></li>
-                <li><a href="about.html" class="link"><i class="fas fa-paper-plane"></i> About Me</a></li>
-                <li><a href="#contact" class="link"><i class="fas fa-envelope"></i> Contact</a></li>
-            </ul>
-        </div>
-        <div class="mobile-menu hide-for-desktop">
-            <div class="container">
-                <div class="mobile-menu-links">
-                    <ul class="flex">
-                        <li><a href="#projects" class="link">Projects</a></li>
-                        <li><a href="#work" class="link">Experience</a></li>
-                        <li><a href="about.html" class="link">About Me</a></li>
-                        <li><a href="#contact" class="link">Contact</a></li>
-                    </ul>
-                </div>
+<nav id="nav" aria-label="Main navigation" data-aos="fade-in">
+    <div class="container nav-container">
+        <a href="index.html" id="logo"><img src="img/Logo.png" alt="Zumi Cuji Logo"></a>
+        <ul class="hide-for-mobile nav-links flex">
+            <li><a href="#projects" class="link"><i class="fas fa-tools"></i> Projects</a></li>
+            <li><a href="#work" class="link"><i class="fas fa-coffee"></i> Experience</a></li>
+            <li><a href="about.html" class="link"><i class="fas fa-paper-plane"></i> About Me</a></li>
+            <li><a href="#contact" class="link"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="js/Zumi Cuji.pdf" class="link" download><i class="fas fa-file-alt"></i> Resume</a></li>
+        </ul>
+    </div>
+    <div class="mobile-menu hide-for-desktop">
+        <div class="container">
+            <div class="mobile-menu-links">
+                <ul class="flex">
+                    <li><a href="#projects" class="link">Projects</a></li>
+                    <li><a href="#work" class="link">Experience</a></li>
+                    <li><a href="about.html" class="link">About Me</a></li>
+                    <li><a href="#contact" class="link">Contact</a></li>
+                    <li><a href="js/Zumi Cuji.pdf" class="link" download>Resume</a></li>
+                </ul>
             </div>
         </div>
-    </nav>
+    </div>
+</nav>
 
+<!-- =========================================================
+     HEADER / HERO
+========================================================= -->
+<header id="header">
     <div class="hero-wrap">
         <div class="hero-inner" data-aos="fade-up">
             <h1><span class="text-red">Zumi Cuji</span></h1>
             <p class="hero-subtitle">
                 Mechanical Engineer<br>
                 B.S. in Aerospace Engineering, Physics Minor<br>
-                Husband &nbsp;·&nbsp; Dog Dad
+                Husband &nbsp;·&nbsp; Dog Dad &nbsp;·&nbsp; Norfolk, Virginia
             </p>
             <div class="profile-pics">
                 <img class="profile-pic" src="img/IMG_3099.jpg" alt="Zumi">
@@ -158,6 +179,7 @@
                 <p>Details are limited due to sensitivity of position and employer.</p>
                 <div class="project-links">
                     <a href="Mech.html" class="btn-red btn-small"><i class="fas fa-external-link-alt"></i> Learn More</a>
+                    <a href="https://linkedin.com/in/zumi-cuji-480884289" target="_blank" class="btn-outline btn-small"><i class="fab fa-linkedin"></i> LinkedIn</a>
                 </div>
             </div>
         </div>
@@ -172,7 +194,7 @@
     <div class="container">
         <h2 class="section-heading">My <span class="text-red">Education</span></h2>
 
-        <div class="project-row" data-aos="fade-up">
+        <div class="project-row project-row-flip" data-aos="fade-up">
             <div class="project-left">
                 <img class="project-img" src="img/ncsu.png" alt="NCSU Logo">
             </div>
@@ -180,6 +202,11 @@
                 <h3>Bachelor of Science — Aerospace Engineering</h3>
                 <p style="color:#a0a0a0;">August 2021 – May 2025</p>
                 <p>North Carolina State University — Physics Minor. Learn more about my time at NC State!</p>
+                <div class="project-tags">
+                    <span class="tag">Aerospace Engineering</span>
+                    <span class="tag">Physics Minor</span>
+                    <span class="tag">NC State</span>
+                </div>
                 <div class="project-links">
                     <a href="Education.html" class="btn-red btn-small"><i class="fas fa-external-link-alt"></i> Learn More</a>
                 </div>
@@ -203,6 +230,12 @@
             <div class="project-right">
                 <h3>Project Lazarus — Algorithmic Market Scanner</h3>
                 <p>A multi-agent Python trading intelligence framework for identifying, simulating, and distributing high-probability intraday 0DTE options setups across equities and indices in real time.</p>
+                <div class="project-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Multi-Agent System</span>
+                    <span class="tag">0DTE Options</span>
+                    <span class="tag">Real-Time Data</span>
+                </div>
                 <div class="project-links">
                     <a href="Lazarus.html" class="btn-red btn-small"><i class="fas fa-external-link-alt"></i> Explore</a>
                 </div>
@@ -210,7 +243,7 @@
         </div>
 
           <!-- MISSION CONTROL -->
-        <div class="project-row" data-aos="fade-up">
+        <div class="project-row project-row-flip" data-aos="fade-up">
             <div class="project-left">
                 <img class="project-img" src="img/mission-control.png" alt="Mission Control Dashboard">
             </div>
@@ -230,6 +263,13 @@
                     immersive planetary defense-style interface.
                 </p>
 
+                <div class="project-tags">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Three.js</span>
+                    <span class="tag">NASA APIs</span>
+                    <span class="tag">Live Telemetry</span>
+                </div>
+
                 <div class="project-links">
                     <a href="Mission-Control.html" class="btn-red btn-small">
                         <i class="fas fa-satellite"></i> Launch Dashboard
@@ -246,14 +286,19 @@
             <div class="project-right">
                 <h3>S.M.A.R.T. CubeSat</h3>
                 <p style="color:#a0a0a0;">August 2024 – May 2025</p>
-                <p>The Soil Moisture Assessment & Response Tracking satellite was designed and developed to enter a proposal to the University Nanosatellite Program competition. I led a team of six other aerospace students as Project Manager.</p>
+                <p>The Soil Moisture Assessment &amp; Response Tracking satellite was designed and developed to enter a proposal to the University Nanosatellite Program competition. I led a team of six other aerospace students as Project Manager.</p>
+                <div class="project-tags">
+                    <span class="tag">Project Manager</span>
+                    <span class="tag">Team of 7</span>
+                    <span class="tag">University Nanosatellite Program</span>
+                </div>
                 <div class="project-links">
                     <a href="SeniorDesign.html" class="btn-red btn-small"><i class="fas fa-external-link-alt"></i> Learn More</a>
                 </div>
             </div>
         </div>
 
-        <div class="project-row" data-aos="fade-up">
+        <div class="project-row project-row-flip" data-aos="fade-up">
             <div class="project-left">
                 <video style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,0.08);" autoplay muted loop playsinline controls>
                     <source src="img/IMG_2253.mp4" type="video/mp4">
@@ -262,6 +307,11 @@
             <div class="project-right">
                 <h3>Automated Unmanned Aerial Vehicle</h3>
                 <p>RC plane equipped with autopilot capabilities — GPS navigation, autonomous waypoint missions, and full flight controller integration.</p>
+                <div class="project-tags">
+                    <span class="tag">GPS Navigation</span>
+                    <span class="tag">Autonomous Waypoints</span>
+                    <span class="tag">Flight Controller</span>
+                </div>
                 <div class="project-links">
                     <a href="AUAV.html" class="btn-red btn-small"><i class="fas fa-external-link-alt"></i> Explore</a>
                 </div>
@@ -336,7 +386,7 @@
                 <div class="form-group"><input type="email" name="email" placeholder="Your email" required></div>
                 <div class="form-group"><textarea name="message" rows="6" placeholder="Message" required></textarea></div>
                 <button type="submit" class="btn-red" style="width:100%;">Send Message</button>
-                <div id="status"></div>
+                <div id="status" role="status" aria-live="polite"></div>
             </form>
         </div>
     </div>
@@ -350,32 +400,20 @@
         <div class="footer-flex">
             <img src="img/Logo.png" alt="logo" id="logo-footer">
             <div class="footer-icon-links">
-                <a href="https://linkedin.com/in/zumi-cuji-480884289" target="_blank"><i class="fab fa-linkedin fa-2x"></i></a>
-                <a href="https://github.com/ZumiCuji" target="_blank"><i class="fab fa-github-square fa-2x"></i></a>
-                <a href="mailto:zumicuji@gmail.com"><i class="fas fa-envelope fa-2x"></i></a>
+                <a href="https://linkedin.com/in/zumi-cuji-480884289" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin fa-2x"></i></a>
+                <a href="https://github.com/ZumiCuji" target="_blank" aria-label="GitHub"><i class="fab fa-github-square fa-2x"></i></a>
+                <a href="mailto:zumicuji@gmail.com" aria-label="Email"><i class="fas fa-envelope fa-2x"></i></a>
             </div>
         </div>
+        <p class="footer-note">&copy; 2026 Zumi Cuji &middot; Norfolk, Virginia &middot; Built with HTML, CSS &amp; JavaScript</p>
     </div>
 </footer>
 
-<a id="backToTopBtn" class="btn-red"><i class="fa fa-chevron-up"></i></a>
+<a id="backToTopBtn" class="btn-red" href="#" aria-label="Back to top"><i class="fa fa-chevron-up"></i></a>
 
-<!-- Libraries -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<!-- Libraries (jQuery removed: no longer needed) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
 <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-<script>
-    particlesJS.load('particles-bg', './particles.json');
-    AOS.init();
-
-    // Back to top
-    window.addEventListener('scroll', () => {
-        const btn = document.getElementById('backToTopBtn');
-        if (window.scrollY > 400) btn.classList.add('show');
-        else btn.classList.remove('show');
-    });
-    document.getElementById('backToTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-</script>
 <script defer src="js/app.js"></script>
 
 </body>
