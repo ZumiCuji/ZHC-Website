@@ -36,7 +36,6 @@ body {
 .section-eyebrow,
 .project-num,
 .hero-kicker,
-.profile-fig figcaption,
 .footer-note {
     font-family: "IBM Plex Mono", ui-monospace, monospace;
 }
@@ -202,14 +201,6 @@ header .hero-inner {
     text-align: center;
 }
 
-.profile-fig figcaption {
-    margin-top: 0.5rem;
-    font-size: 0.65rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #8a8a8a;
-}
-
 .profile-pic {
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -219,17 +210,6 @@ header .hero-inner {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
-}
-
-.hero-availability {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    color: #c5c5c5;
-    margin-top: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
 }
 
 .hero-orbit {
@@ -275,8 +255,12 @@ header .hero-inner {
 /* Line-art tile for projects with no photo (ESP32, wedding site) */
 .project-svg-tile {
     width: 100%;
-    aspect-ratio: 400 / 260;
-    background: rgba(15, 15, 15, 0.6);
+    aspect-ratio: 1 / 1;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        rgba(15, 15, 15, 0.6);
+    background-size: 32px 32px, 32px 32px, auto;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
     display: flex;
@@ -288,7 +272,7 @@ header .hero-inner {
 }
 
 .project-svg-tile svg {
-    width: 72%;
+    width: 85%;
     height: auto;
 }
 
