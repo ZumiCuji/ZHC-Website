@@ -96,6 +96,24 @@ body {
     cursor: pointer;
 }
 
+.icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex: none;
+}
+
+.icon-2x {
+    width: 2em;
+    height: 2em;
+}
+
+.socials-sidebar ul li a svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: 1rem;
+}
+
 .nav-toggle span {
     display: block;
     width: 20px;
