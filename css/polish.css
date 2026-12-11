@@ -424,3 +424,112 @@ textarea:focus-visible {
         font-size: 0.85rem;
     }
 }
+
+/* ============================================================
+   Print stylesheet — clean, ink-friendly output for recruiters
+   who print the portfolio. Forces AOS-hidden content visible,
+   drops navigation/chrome, and swaps the dark theme for black
+   on white. (v3.3)
+   ============================================================ */
+@media print {
+    *, *::before, *::after {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    html, body, header, section, footer, .container, .hero-wrap {
+        background: #fff !important;
+        color: #111 !important;
+    }
+
+    header#header {
+        min-height: 0 !important;
+    }
+
+    section {
+        padding: 1.5rem 0 !important;
+    }
+
+    h1, h2, h3, h4, .section-title, .section-heading {
+        color: #000 !important;
+    }
+
+    p, li, span, td, th {
+        color: #222 !important;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: underline;
+    }
+
+    /* AOS starts below-fold content faded — force it visible on paper */
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* Drop screen-only chrome */
+    .nav, .socials-sidebar, .nav-toggle, .mobile-menu,
+    #backToTopBtn, .scroll-progress, .hero-orbit,
+    .contact-form-wrapper, .btn, .btn-red, .btn-outline,
+    .project-row video {
+        display: none !important;
+    }
+
+    /* Lighten the project tiles and make their line-art readable */
+    .project-svg-tile {
+        background: #fff !important;
+        border: 1px solid #999 !important;
+    }
+
+    .project-svg-tile svg [stroke] {
+        stroke: #333 !important;
+    }
+
+    .project-svg-tile svg text {
+        fill: #333 !important;
+    }
+
+    .project-img {
+        border: 1px solid #999 !important;
+    }
+
+    .project-tag, .tag {
+        background: #eee !important;
+        color: #111 !important;
+        border: 1px solid #999 !important;
+    }
+
+    /* Code and tables print legibly on the radar-turret page */
+    pre, .code-block {
+        white-space: pre-wrap !important;
+        word-break: break-word;
+        background: #f5f5f5 !important;
+        color: #111 !important;
+        border: 1px solid #ccc !important;
+    }
+
+    pre code, .code-block code {
+        color: #111 !important;
+    }
+
+    table {
+        border-collapse: collapse;
+    }
+
+    th, td {
+        border: 1px solid #999 !important;
+        background: #fff !important;
+        color: #111 !important;
+    }
+
+    /* Keep rows and cards from splitting across pages */
+    .project-row, .highlight-card, .contact-card, .spec {
+        break-inside: avoid;
+    }
+
+    h2, h3 {
+        break-after: avoid;
+    }
+}

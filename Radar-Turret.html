@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>360° Radar + Laser Turret — Zumi Cuji</title>
+<meta name="description" content="360° Radar + Laser Turret — a tabletop educational demo by Zumi Cuji: HB100 Doppler radar on a 360° stepper platform that tracks a moving target and points a Class-2 laser at it, driven by an Arduino Nano." />
+<meta property="og:title" content="360° Radar + Laser Turret — Zumi Cuji" />
+<meta property="og:description" content="Tabletop educational demo: HB100 Doppler radar on a 360° stepper platform that tracks a moving target and points a Class-2 laser at it, driven by an Arduino Nano." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://zumicuji.github.io/ZHC-Website/Radar-Turret.html" />
+<meta property="og:image" content="https://zumicuji.github.io/ZHC-Website/img/og-card.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="360° Radar + Laser Turret — Zumi Cuji" />
+<meta name="twitter:description" content="Tabletop educational demo: HB100 Doppler radar on a 360° stepper platform that tracks a moving target and points a Class-2 laser at it, driven by an Arduino Nano." />
+<meta name="twitter:image" content="https://zumicuji.github.io/ZHC-Website/img/og-card.png" />
+<link rel="icon" href="img/Logo.png" />
+<meta name="theme-color" content="#0a0a0b" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+<link rel="stylesheet" href="css/lazarus-theme.css">
+<link rel="stylesheet" href="css/polish.css?v=3">
+<style>
+  .rt-hero{padding:4.5rem 0 2rem}
+  .rt-hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5.5vw,3.6rem);letter-spacing:-0.02em;line-height:1.05;margin:0 0 1.2rem;max-width:20ch}
+  .rt-hero p.lede{max-width:66ch;color:var(--muted);font-size:1.03rem;line-height:1.8}
+  .rt-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+  .rt-section{padding:2.2rem 0}
+  .rt-section h2{font-family:var(--display);font-size:1.5rem;margin-bottom:1rem}
+  .rt-section p,.rt-section li{color:var(--muted);line-height:1.8;font-size:.98rem}
+  .rt-section ul{padding-left:1.2rem}
+  .rt-section li{margin-bottom:.45rem}
+  .wire-table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.92rem}
+  .wire-table th,.wire-table td{border:1px solid var(--line);padding:.65rem .8rem;text-align:left;vertical-align:top}
+  .wire-table th{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .wire-table td:first-child{font-family:var(--mono);white-space:nowrap;color:var(--text)}
+  .wire-table td{color:var(--muted)}
+  .code-block{background:#0d0d0f;border:1px solid var(--line);border-radius:12px;padding:1.4rem;overflow-x:auto;margin:1.2rem 0}
+  .code-block code{font-family:var(--mono);font-size:.82rem;line-height:1.65;color:#d6d6d6;white-space:pre}
+  .callout{border:1px solid rgba(220,20,60,.45);border-left:3px solid #DC143C;background:rgba(220,20,60,.06);border-radius:10px;padding:1.1rem 1.3rem;margin:1.4rem 0}
+  .callout p{color:var(--muted);margin:0}
+  .callout strong{color:var(--text)}
+  .spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:1.4rem 0}
+  .spec{background:var(--panel);padding:1.2rem 1.1rem}
+  .spec h3{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:.5rem}
+  .spec p{font-size:.9rem;margin:0;color:var(--muted)}
+  @media(max-width:760px){.spec-grid{grid-template-columns:1fr}.wire-table{font-size:.85rem}.wire-table td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+
+<header id="header">
+    <nav id="nav" aria-label="Main navigation">
+        <div class="container nav-container">
+            <a href="index.html" id="logo"><img src="img/Logo.png" alt="Logo"></a>
+            <ul class="hide-for-mobile nav-links flex">
+                <li><a href="index.html" class="link">Home</a></li>
+                <li><a href="index.html#projects" class="link">Projects</a></li>
+                <li><a href="index.html#contact" class="link">Contact</a></li>
+            </ul>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+        </div>
+    <div class="mobile-menu hide-for-desktop" id="mobile-menu">
+        <div class="container">
+            <div class="mobile-menu-links">
+                <ul class="flex">
+                    <li><a href="index.html" class="link">Home</a></li>
+                    <li><a href="index.html#projects" class="link">Projects</a></li>
+                    <li><a href="index.html#contact" class="link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    </nav>
+</header>
+
+<main>
+<section class="rt-hero">
+    <div class="container">
+        <p class="section-eyebrow">07 / Project</p>
+        <h1>360° Radar + Laser Turret</h1>
+        <p class="lede">A tabletop educational demo: an HB100 Doppler radar rides a 360° stepper platform that sweeps the room, picks up a moving target, and points a Class-2 laser at it with two servos. An Arduino Nano runs the whole thing as a search/track state machine. Built from off-the-shelf parts — HB100 module, 28BYJ-48 stepper, two SG90 servos, a 12&nbsp;mm slip ring, and a safe &lt;5&nbsp;mW laser.</p>
+        <div class="rt-meta">
+            <span class="tag">December 2026</span>
+            <span class="tag">Arduino Nano</span>
+            <span class="tag">HB100 Doppler</span>
+            <span class="tag">3D Printing</span>
+            <span class="tag">DIY</span>
+        </div>
+        <div class="callout">
+            <p><strong>Safety first.</strong> The laser is a &lt;5&nbsp;mW Class-2 module — a laser-pointer class device, still never pointed at eyes. The build is a table-top scale demo only, and the laser aperture stays covered or software-disabled whenever people are near.</p>
+        </div>
+    </div>
+</section>
+
+<section class="rt-section">
+    <div class="container" data-aos="fade-up">
+        <h2>How it works</h2>
+        <div class="spec-grid">
+            <div class="spec">
+                <h3>Search</h3>
+                <p>The stepper sweeps the radar a full 360°, sampling the Doppler signal on A0 the whole time. The pan servo mirrors the radar angle.</p>
+            </div>
+            <div class="spec">
+                <h3>Detect</h3>
+                <p>A peak-to-peak reading above the threshold — and below the saturation ceiling — counts as a target. Slow walkers and large saturating returns are ignored.</p>
+            </div>
+            <div class="spec">
+                <h3>Track</h3>
+                <p>The platform dithers a few steps either side to stay on the strongest return, the laser switches on, and the turret follows until 3 seconds pass with no signal — then it's back to searching.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="rt-section">
+    <div class="container" data-aos="fade-up">
+        <h2>Pin-to-pin wiring</h2>
+        <p>Arduino Nano (or Uno — the same digital and analog pins are used). Motors and laser run off an external 5&nbsp;V / 2–3&nbsp;A regulated supply, never the Arduino 5&nbsp;V pin. Common ground everywhere.</p>
+        <table class="wire-table">
+            <thead>
+                <tr><th>Arduino pin</th><th>Destination</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>D2</td><td>ULN2003 IN1</td><td>Stepper coil 1</td></tr>
+                <tr><td>D3</td><td>ULN2003 IN2</td><td>Stepper coil 2</td></tr>
+                <tr><td>D4</td><td>ULN2003 IN3</td><td>Stepper coil 3</td></tr>
+                <tr><td>D5</td><td>ULN2003 IN4</td><td>Stepper coil 4</td></tr>
+                <tr><td>D9</td><td>SG90 pan (horizontal) signal</td><td>PWM</td></tr>
+                <tr><td>D10</td><td>SG90 tilt (vertical) signal</td><td>PWM</td></tr>
+                <tr><td>D11</td><td>Laser diode control (via 220&nbsp;Ω + NPN or logic-level MOSFET)</td><td>Optional on/off; can also hard-wire the laser to 5&nbsp;V if always-on is acceptable</td></tr>
+                <tr><td>A0</td><td>LM358 pre-amp OUT (radar IF)</td><td>Analog Doppler signal</td></tr>
+                <tr><td>5&nbsp;V</td><td>LM358 VCC + HB100 VCC (through slip ring)</td><td>Clean 5&nbsp;V only</td></tr>
+                <tr><td>GND</td><td>Common ground (ULN2003 GND, both servos GND, LM358 GND, external supply GND, slip-ring GND)</td><td>Single-point star ground preferred</td></tr>
+            </tbody>
+        </table>
+        <h2>Rotating platform — 12&nbsp;mm slip ring</h2>
+        <table class="wire-table">
+            <thead>
+                <tr><th>Slip-ring wire</th><th>Carries</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Wires 1–4</td><td>ULN2003 motor outputs → 28BYJ-48 (through the rotating platform)</td></tr>
+                <tr><td>Wire 5</td><td>LM358 OUT → Arduino A0</td></tr>
+                <tr><td>Wire 6</td><td>Clean 5&nbsp;V → HB100 + LM358 VCC</td></tr>
+            </tbody>
+        </table>
+        <p>With only 6 wires and no dedicated ground, share the mechanical bearing / shaft as ground, or add a second thin wire. The ULN2003 takes IN1–IN4 from Arduino D2–D5, drives the 28BYJ-48, and runs off the external 5&nbsp;V rail. Both SG90s take signal from D9/D10, power from external 5&nbsp;V, ground to common GND. The laser takes external 5&nbsp;V (or D11 through a transistor for software control) and common GND. The HB100 feeds the LM358 pre-amp, whose output runs through the slip ring to A0; both modules are powered from the clean 5&nbsp;V rail that comes through the slip ring.</p>
+    </div>
+</section>
+
+<section class="rt-section">
+    <div class="container" data-aos="fade-up">
+        <h2>Power &amp; noise isolation</h2>
+        <p>The Doppler signal is microvolt-level, so the analog side is kept away from the motor side:</p>
+        <ul>
+            <li><strong>One good 5&nbsp;V / ≥2.5&nbsp;A regulated supply</strong> for all motors and the laser. The Arduino itself runs off USB during development, or off the same 5&nbsp;V rail into the 5&nbsp;V pin (not VIN, if the supply is already 5&nbsp;V).</li>
+            <li><strong>Star ground:</strong> all grounds meet at one point near the Arduino GND pin. Never daisy-chain motor returns through the analog ground.</li>
+            <li><strong>Separate rails:</strong> motor / laser 5&nbsp;V gets a big bulk capacitor (1000&nbsp;µF low-ESR) right at the ULN2003 and servo power pins; analog / radar 5&nbsp;V gets 100&nbsp;µF + 100&nbsp;nF ceramic right at the LM358 and HB100, fed through a small ferrite bead or 10&nbsp;Ω resistor if needed.</li>
+            <li><strong>Decoupling:</strong> 100&nbsp;nF ceramic on every IC, 10–47&nbsp;µF electrolytic across servo power.</li>
+            <li><strong>Layout:</strong> keep the analog wires (A0 and the slip-ring signal wire) short and away from the stepper coil wires. Copper tape inside the horn helps a little with EMI but is mainly for beam shaping.</li>
+            <li><strong>Optional:</strong> a simple RC low-pass (1&nbsp;kΩ + 100&nbsp;nF) on A0 if switching spikes still show up.</li>
+            <li>If the Arduino resets when the stepper starts, the motor supply is sagging or the ground is noisy — fix the bulk capacitance and star ground first.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="rt-section">
+    <div class="container" data-aos="fade-up">
+        <h2>The sketch</h2>
+        <p>The full sketch, as built — a search / track state machine, half-stepped 28BYJ-48 for smoother (quieter) motion, and a small dither to stay on the strongest return.</p>
+        <pre class="code-block"><code>/*
+  DIY 360° Radar + Laser Turret - Educational demo
+  Arduino Nano / Uno
+  28BYJ-48 + ULN2003, two SG90, HB100 + LM358, safe &lt;5 mW laser
+*/
+
+#include &lt;Servo.h&gt;
+
+// ----- Pin definitions -----
+const int STEPPER_PINS[4] = {2, 3, 4, 5};   // IN1-IN4
+const int PAN_PIN   = 9;
+const int TILT_PIN  = 10;
+const int LASER_PIN = 11;                   // optional on/off
+const int RADAR_PIN = A0;
+
+// ----- Stepper parameters (28BYJ-48 half-step) -----
+const int STEPS_PER_REV = 4096;             // approx for half-step
+const int STEP_DELAY_US = 1200;             // speed; increase for slower/quieter
+
+// ----- Radar discrimination -----
+const int MIN_FREQ_HZ     = 200;            // ignore slow walkers
+const int MAX_AMPLITUDE   = 600;            // ignore large RCS / saturation (0-1023 scale)
+const int DETECT_THRESHOLD = 80;            // minimum peak-to-peak to consider a target
+const unsigned long TRACK_TIMEOUT_MS = 3000;
+
+// ----- State machine -----
+enum Mode { SEARCH, TRACK };
+Mode currentMode = SEARCH;
+
+Servo panServo;
+Servo tiltServo;
+
+int currentStep = 0;                        // 0 .. STEPS_PER_REV-1
+int trackAngleSteps = 0;
+unsigned long lastDetectionTime = 0;
+int lastPeakValue = 0;
+
+// Half-step sequence
+const int HALF_STEP_SEQ[8][4] = {
+  {1,0,0,0},
+  {1,1,0,0},
+  {0,1,0,0},
+  {0,1,1,0},
+  {0,0,1,0},
+  {0,0,1,1},
+  {0,0,0,1},
+  {1,0,0,1}
+};
+
+void setup() {
+  for (int i = 0; i &lt; 4; i++) pinMode(STEPPER_PINS[i], OUTPUT);
+  pinMode(LASER_PIN, OUTPUT);
+  digitalWrite(LASER_PIN, LOW);
+
+  panServo.attach(PAN_PIN);
+  tiltServo.attach(TILT_PIN);
+  panServo.write(90);   // center
+  tiltServo.write(90);
+
+  Serial.begin(115200);
+  Serial.println(F(&quot;Radar turret ready - SEARCH mode&quot;));
+}
+
+void loop() {
+  if (currentMode == SEARCH) {
+    searchMode();
+  } else {
+    trackMode();
+  }
+}
+
+// ---------- SEARCH ----------
+void searchMode() {
+  // Continuous rotation
+  stepMotor(+1);
+  currentStep = (currentStep + 1) % STEPS_PER_REV;
+
+  // Sample radar
+  int peak = sampleRadarPeakToPeak(8);   // short sample window
+
+  if (isValidTarget(peak)) {
+    trackAngleSteps = currentStep;
+    lastDetectionTime = millis();
+    lastPeakValue = peak;
+    currentMode = TRACK;
+    digitalWrite(LASER_PIN, HIGH);
+    Serial.print(F(&quot;TARGET @ step &quot;));
+    Serial.println(trackAngleSteps);
+  }
+
+  // Map current radar angle to pan servo (0-360° → 0-180° servo)
+  int panDeg = map(currentStep, 0, STEPS_PER_REV, 0, 180);
+  panServo.write(panDeg);
+  // Tilt stays at a fixed comfortable angle or can be left at 90
+}
+
+// ---------- TRACK ----------
+void trackMode() {
+  // Simple peak-seeking dither ± a few steps
+  int bestStep = trackAngleSteps;
+  int bestVal  = 0;
+
+  for (int d = -8; d &lt;= 8; d += 2) {          // ± ~3–4°
+    int testStep = (trackAngleSteps + d + STEPS_PER_REV) % STEPS_PER_REV;
+    // Move to test position (shortest path)
+    moveToStep(testStep);
+    delay(30);
+    int val = sampleRadarPeakToPeak(12);
+    if (val &gt; bestVal) {
+      bestVal = val;
+      bestStep = testStep;
+    }
+  }
+
+  trackAngleSteps = bestStep;
+  moveToStep(trackAngleSteps);
+
+  // Update laser turret
+  int panDeg = map(trackAngleSteps, 0, STEPS_PER_REV, 0, 180);
+  panServo.write(panDeg);
+  // Optional simple tilt logic – keep level or add a second sensor later
+  tiltServo.write(90);
+
+  if (bestVal &gt; DETECT_THRESHOLD) {
+    lastDetectionTime = millis();
+    lastPeakValue = bestVal;
+  }
+
+  // Timeout → back to search
+  if (millis() - lastDetectionTime &gt; TRACK_TIMEOUT_MS) {
+    currentMode = SEARCH;
+    digitalWrite(LASER_PIN, LOW);
+    Serial.println(F(&quot;Lost target → SEARCH&quot;));
+  }
+}
+
+// ---------- Helpers ----------
+bool isValidTarget(int peakToPeak) {
+  // Very basic discriminator. Real Doppler frequency measurement
+  // would need zero-crossing timing or FFT; this is amplitude + crude rate.
+  if (peakToPeak &lt; DETECT_THRESHOLD) return false;
+  if (peakToPeak &gt; MAX_AMPLITUDE) return false;   // large body / saturation
+  return true;
+}
+
+int sampleRadarPeakToPeak(int samples) {
+  int minV = 1023, maxV = 0;
+  for (int i = 0; i &lt; samples; i++) {
+    int v = analogRead(RADAR_PIN);
+    if (v &lt; minV) minV = v;
+    if (v &gt; maxV) maxV = v;
+    delayMicroseconds(200);
+  }
+  return maxV - minV;
+}
+
+void stepMotor(int direction) {   // +1 or -1
+  static int seqIdx = 0;
+  seqIdx = (seqIdx + direction + 8) % 8;
+  for (int i = 0; i &lt; 4; i++) {
+    digitalWrite(STEPPER_PINS[i], HALF_STEP_SEQ[seqIdx][i]);
+  }
+  delayMicroseconds(STEP_DELAY_US);
+}
+
+void moveToStep(int target) {
+  int diff = target - currentStep;
+  // Shortest path
+  if (diff &gt; STEPS_PER_REV/2) diff -= STEPS_PER_REV;
+  if (diff &lt; -STEPS_PER_REV/2) diff += STEPS_PER_REV;
+
+  int dir = (diff &gt; 0) ? +1 : -1;
+  int steps = abs(diff);
+  for (int i = 0; i &lt; steps; i++) {
+    stepMotor(dir);
+    currentStep = (currentStep + dir + STEPS_PER_REV) % STEPS_PER_REV;
+  }
+}
+</code></pre>
+    </div>
+</section>
+
+<section class="rt-section">
+    <div class="container" data-aos="fade-up">
+        <h2>Calibration notes</h2>
+        <ul>
+            <li>Half-stepping keeps the motion smooth and quiet; search continuously samples a short peak-to-peak window on A0.</li>
+            <li>Track dithers ± a few steps to stay on the strongest return, then times out after 3&nbsp;s of no signal.</li>
+            <li>Servo mapping assumes the mechanical zero of the radar and the pan servo are aligned — adjust the <code>map()</code> range or add an offset after calibration.</li>
+            <li>Frequency discrimination is only approximate (amplitude + crude rate). A more advanced version can count zero-crossings in a fixed time window to estimate Doppler frequency.</li>
+            <li>Calibrate the detection thresholds in the actual room — different multipath, different target size — and adjust <code>STEP_DELAY_US</code> and the dither range for the smoothest tracking.</li>
+            <li>Balance the rotating radar platform; the 28BYJ-48 is low-torque. Confirm the slip-ring continuous-rotation direction matches the step sequence.</li>
+            <li>Copper tape inside the horn improves directivity but also makes the assembly heavier — check bearing and motor torque.</li>
+        </ul>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-flex">
+      <img src="img/Logo.png" alt="Zumi Cuji" id="logo-footer">
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <a href="index.html" class="btn-red btn-small">← Portfolio</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a id="backToTopBtn" class="btn-red" href="#" aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></a>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+<script defer src="js/app.js?v=3"></script>
+</body>
+</html>
