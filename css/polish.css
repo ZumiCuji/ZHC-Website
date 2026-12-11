@@ -8,6 +8,16 @@
    sections, thin rules, crimson used sparingly and precisely.
 ========================================================= */
 
+/* ---- NO HORIZONTAL SCROLL, EVER ---- */
+/* The socials sidebar sits 120px off-canvas to the left and the hero
+   orbit extends past the hero box; neither may widen the page.
+   `clip` keeps position: sticky working (unlike overflow: hidden). */
+html,
+body {
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
 /* ---- BLUEPRINT GRID BACKDROP (replaces particles) ---- */
 body {
     background-color: #08080a;
@@ -77,6 +87,17 @@ body {
     text-transform: uppercase;
 }
 
+/* ---- TIGHTER VERTICAL RHYTHM ---- */
+/* Theme uses 5rem section padding + 80vh hero; the page read as
+   sparse. Pull both in so sections sit closer together. */
+section {
+    padding: 3rem 0;
+}
+
+header#header {
+    min-height: 68vh;
+}
+
 /* ---- SECTION EYEBROWS + HEADING ACCENT ---- */
 .section-eyebrow {
     color: #DC143C;
@@ -120,8 +141,11 @@ header .hero-inner {
     position: relative;
     z-index: 1;
     text-align: left;
-    max-width: 780px;
-    padding-left: 0.5rem;
+    box-sizing: border-box;
+    width: 92%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
 }
 
 .hero-kicker {
@@ -167,11 +191,11 @@ header .hero-inner {
 
 .hero-orbit {
     position: absolute;
-    right: -4%;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 280px;
-    height: 280px;
+    right: 0;
+    top: auto;
+    bottom: 0.5rem;
+    width: 240px;
+    height: 240px;
     opacity: 0.7;
     pointer-events: none;
     z-index: 0;
@@ -298,7 +322,7 @@ textarea:focus-visible {
 
 @media screen and (max-width: 860px) {
     section {
-        padding: 3.5rem 0;
+        padding: 2.5rem 0;
     }
 
     .project-row {
