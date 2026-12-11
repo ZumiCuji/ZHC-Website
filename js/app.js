@@ -65,6 +65,25 @@
     });
   }
 
+  // ---------- Mobile nav toggle ----------
+  function initNavToggle() {
+    var btn = document.querySelector(".nav-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) return;
+
+    btn.addEventListener("click", function () {
+      var open = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    menu.addEventListener("click", function (ev) {
+      if (ev.target.closest("a")) {
+        menu.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   // ---------- Nav: hide on scroll down, show on scroll up ----------
   // ---------- + scroll progress hairline ----------
   function initScrollChrome() {
@@ -109,12 +128,14 @@
       initLibraries();
       initContactForm();
       initBackToTop();
+      initNavToggle();
       initScrollChrome();
     });
   } else {
     initLibraries();
     initContactForm();
     initBackToTop();
+    initNavToggle();
     initScrollChrome();
   }
 })();

@@ -22,7 +22,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <script src="https://code.iconify.design/1/1.0.7/iconify.min.js"></script>
@@ -92,7 +92,7 @@
 <!-- =========================================================
      NAV (sticky, outside header so it stays on screen)
 ========================================================= -->
-<nav id="nav" aria-label="Main navigation" data-aos="fade-in">
+<nav id="nav" aria-label="Main navigation">
     <div class="container nav-container">
         <a href="index.html" id="logo"><img src="img/Logo.png" alt="Zumi Cuji Logo"></a>
         <ul class="hide-for-mobile nav-links flex">
@@ -102,8 +102,9 @@
             <li><a href="#contact" class="link"><i class="fas fa-envelope"></i> Contact</a></li>
             <li><a href="js/Zumi Cuji.pdf" class="link" download><i class="fas fa-file-alt"></i> Resume</a></li>
         </ul>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
     </div>
-    <div class="mobile-menu hide-for-desktop">
+    <div class="mobile-menu hide-for-desktop" id="mobile-menu">
         <div class="container">
             <div class="mobile-menu-links">
                 <ul class="flex">
@@ -123,7 +124,7 @@
 ========================================================= -->
 <header id="header">
     <div class="hero-wrap">
-        <div class="hero-inner" data-aos="fade-up">
+        <div class="hero-inner">
             <p class="hero-kicker">Portfolio — 2026</p>
             <h1><span class="text-red">Zumi Cuji</span></h1>
             <p class="hero-subtitle">
@@ -141,6 +142,7 @@
                 <a href="#projects" class="btn-red">View Projects</a>
                 <a href="#contact" class="btn-outline">Get in Touch</a>
             </div>
+            <p class="hero-availability"><span class="status-dot"></span> Open to mechanical &amp; aerospace engineering roles</p>
             <svg class="hero-orbit" viewBox="0 0 200 200" fill="none" aria-hidden="true">
                 <circle cx="100" cy="100" r="90" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
                 <circle cx="100" cy="100" r="60" stroke="rgba(220,20,60,0.45)" stroke-width="1" stroke-dasharray="4 6" />
@@ -333,6 +335,60 @@
             </div>
         </div>
 
+        <div class="project-row" data-aos="fade-up">
+            <div class="project-left">
+                <div class="project-svg-tile" role="img" aria-label="ESP32 microcontroller diagram">
+                    <svg viewBox="0 0 400 260" fill="none" aria-hidden="true">
+                        <rect x="150" y="75" width="100" height="100" rx="8" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+                        <rect x="172" y="97" width="56" height="56" rx="4" stroke="#DC143C" stroke-width="2" />
+                        <text x="200" y="130" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="15">ESP32</text>
+                        <path d="M170 75 V55 M195 75 V55 M220 75 V55 M170 175 V195 M195 175 V195 M220 175 V195 M150 95 H130 M150 120 H130 M150 145 H130 M250 95 H270 M250 120 H270 M250 145 H270" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+                        <circle cx="262" cy="210" r="4" fill="#DC143C" />
+                        <path d="M262 210 H290 V175" stroke="rgba(255,255,255,0.25)" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+            <div class="project-right">
+                <span class="project-num">05</span>
+                <h3>ESP32 Remote Starter — 2016 Kia Optima</h3>
+                <p style="color:#a0a0a0;">December 2026 — Build in progress</p>
+                <p>Phone-controlled remote starter for my 2016 Kia Optima, built around an ESP32: remote start plus heated seat and hot air, with park-only, hood-pin, and low-voltage interlocks. Firmware written and verified to compile; bench testing next.</p>
+                <div class="project-tags">
+                    <span class="tag">ESP32</span>
+                    <span class="tag">Arduino</span>
+                    <span class="tag">Automotive</span>
+                    <span class="tag">DIY</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-row project-row-flip" data-aos="fade-up">
+            <div class="project-left">
+                <div class="project-svg-tile" role="img" aria-label="Two interlocked wedding rings">
+                    <svg viewBox="0 0 400 260" fill="none" aria-hidden="true">
+                        <circle cx="168" cy="125" r="56" stroke="#DC143C" stroke-width="4" />
+                        <circle cx="232" cy="125" r="56" stroke="rgba(255,255,255,0.75)" stroke-width="4" />
+                        <text x="200" y="225" text-anchor="middle" fill="#8a8a8a" font-family="monospace" font-size="13" letter-spacing="3">05 · 03 · 2027</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="project-right">
+                <span class="project-num">06</span>
+                <h3>The Cujis — Wedding Website</h3>
+                <p style="color:#a0a0a0;">Live now · Wedding May 3, 2027</p>
+                <p>I designed and built our wedding website from scratch: RSVP collection and registry purchase tracking wired to Google Sheets with Apps Script, in the site's green, pear, and gold theme.</p>
+                <div class="project-tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Google Apps Script</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://zumicuji.github.io/TheCujis/" class="btn-red btn-small" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Visit Site</a>
+                </div>
+            </div>
+        </div>
+
         
     </div>
 </section>
@@ -396,7 +452,7 @@
             </div>
         </div>
 
-        <div class="contact-form-wrapper" data-aos="zoom-in" data-aos-delay="300">
+        <div class="contact-form-wrapper">
             <h2>Send <span class="text-red">Email</span></h2>
             <form id="contact-form" action="https://formspree.io/f/xvzldnbz" method="POST">
                 <div class="form-group"><input type="text" name="name" placeholder="Name" required></div>
@@ -430,7 +486,7 @@
 
 <!-- Libraries (particles removed: blueprint grid replaces it) -->
 <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-<script defer src="js/app.js?v=2"></script>
+<script defer src="js/app.js?v=3"></script>
 
 </body>
 </html>
